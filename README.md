@@ -5,6 +5,8 @@
 
 [OkHttp Request Modifier Android Library](https://github.com/itkacher/OkHttpProfiler/tree/master?tab=readme-ov-file#okhttp-request-modifier-android-library "OkHttp Request Modifier")
 
+[Claude MCP for the OkHttp Profiler plugin](claude-mcp.md "Claude MCP")
+
 ## OkHttp Profiler Android Library
 
 ### Video Instructions On [Youtube](https://youtu.be/KI_1-rUMjEI?si=EpXpMZncTNf53wxB&t=458 "YouTube.com")
@@ -50,6 +52,44 @@ implementation("io.nerdythings:okhttp-profiler:1.1.1")
 #### Full Readme:
 
 [OkHttp Profiler library](https://github.com/itkacher/OkHttpProfiler/tree/master/okhttp-profiler "OkHttp Profiler Readme")
+
+### Claude MCP
+
+The plugin (1.1.0+, Android Studio 2026.2+) runs a local MCP server that lets [Claude Code](https://claude.com/claude-code)
+read the HTTP requests your app makes. Ask *"why does login fail?"* and Claude looks at the actual requests
+instead of guessing.
+
+- **Summary first.** Claude gets a short list (id, time, method, status, duration, URL without the query string),
+  and reads headers or bodies of a request only when it needs them.
+- **On by default, local only.** The server listens on `127.0.0.1:8329` (or the next free port up to 8338).
+  Turn it off with a right-click on the **Claude MCP** button in the tool window, or in
+  **Settings → Tools → OkHttp Profiler**.
+- **Works without the tool window open.** The plugin reads logcat from the moment Android Studio starts
+  and keeps the newest 500 requests.
+- **Sensitive headers are masked** (`Authorization`, `Cookie`, API keys) unless you turn masking off.
+
+**Connect Claude Code**
+
+- **For the project (automatic, once):** when you open a project that uses this library, the plugin adds the
+  `okhttp-profiler` server to the project's `.mcp.json` and a short section to `CLAUDE.md`, then shows a
+  notification. Review and commit both files: everyone who opens the project in Claude Code is asked once to
+  approve the server. The plugin never changes those files on its own again; to redo it, right-click the
+  **Claude MCP** button and choose **Set Up Claude for This Project**.
+- **Just for you:**
+
+  ```bash
+  claude mcp add --transport http okhttp-profiler http://127.0.0.1:8329/mcp
+  ```
+
+Run `/mcp` in Claude Code to check the connection. Example prompts:
+
+- *"Look at the network requests and tell me why login fails."*
+- *"Wait for the next `/cart` request, I'll tap Buy in the app. Then check the response matches `CartResponse`."*
+- *"Generate a Kotlin data class from the latest `/profile` response."*
+
+Anything Claude reads is sent to the model provider like the rest of your conversation, so don't use it with
+production credentials or real user data you can't share. See [claude-mcp.md](claude-mcp.md) for the tools,
+privacy notes and troubleshooting.
 
 ## OkHttp Request Modifier Android Library
 

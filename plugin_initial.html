@@ -21,6 +21,9 @@
 <h2>
     <a href="https://www.youtube.com/watch?v=TrGYjPizNAQ">New OkHttp Request Modifier library</a>
 </h2>
+<h2>
+    <a href="https://github.com/itkacher/OkHttpProfiler/blob/master/claude-mcp.md">New: Claude MCP. Let Claude Code read your requests</a>
+</h2>
 <h3>
     <p>Developers Eugene Tkachenko && Hanna Tkachenko</p>
     <p>
@@ -33,7 +36,7 @@
 </p>
 <hr>
 <h2>For installation you need to include library to your app build.gradle file</h2>
-<div class="code">implementation 'io.nerdythings:okhttp-profiler:1.1.1'</div>
+<div class="code">implementation("io.nerdythings:okhttp-profiler:1.1.1")</div>
 <p>and add Interceptor to okHttpClient in code</p>
 <h2>For OkHttp</h2>
 <h3>Java</h3>
@@ -83,6 +86,26 @@
     &emsp;.client(client)<br/>
     &emsp;.build()<br/>
 </div>
+
+<hr>
+<h2>Claude MCP: let Claude Code read your requests</h2>
+<p>The plugin runs a local MCP server, so <a href="https://claude.com/claude-code">Claude Code</a> can read the
+    requests your app makes. Ask "why does login fail?" and Claude looks at the actual requests instead of guessing.
+    Claude gets a short list first (method, status, duration, URL) and reads headers or bodies only when it needs them.
+    Sensitive headers are masked.</p>
+<p>The server is on by default and listens only on 127.0.0.1. Requests are collected from the moment
+    Android Studio starts, even when this tool window is closed. Requires Android Studio 2026.2 or newer.</p>
+<h3>Connect Claude Code</h3>
+<ul>
+    <li><b>For the project:</b> when you open a project that uses this library, the plugin adds the server to the
+        project's .mcp.json and a short section to CLAUDE.md (once). Commit both files. To redo it, right-click the
+        <b>Claude MCP</b> button and choose <b>Set Up Claude for This Project</b>.</li>
+    <li><b>Just for you:</b> run</li>
+</ul>
+<div class="code">claude mcp add --transport http okhttp-profiler http://127.0.0.1:8329/mcp</div>
+<p>Hover over the <b>Claude MCP</b> button to see the server address. Right-click it to turn the server off.
+    <a href="https://github.com/itkacher/OkHttpProfiler/blob/master/claude-mcp.md">How it works, tools and privacy notes</a></p>
+<hr>
 
 <p>
     More details by link: <a href="https://github.com/itkacher/OkHttpProfiler">https://github.com/itkacher/OkHttpProfiler</a>
